@@ -1,0 +1,17 @@
+name: Maestro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install maestro
+        run: curl -Ls "https://get.maestro.mobile.dev" | bash
+      - name: setze maestro path
+        run: echo "$HOME/.maestro/bin" >> $GITHUB_PATH     
+      - name: zeige maestro version 
+        run: maestro --version
