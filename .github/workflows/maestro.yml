@@ -27,11 +27,11 @@ jobs:
         id: run_tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 37
           target: google_apis
           arch: x86_64
           profile: pixel_7_pro
-          script: maestro test flows/
+          script: maestro test flows/ --format junit --output report.xml
       
       - name: Upload Results
         if: always()
@@ -39,3 +39,10 @@ jobs:
         with:
           name: maestro-debug
           path: ~/.maestro/tests/
+      
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.xml

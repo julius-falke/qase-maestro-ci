@@ -7,4 +7,4 @@ appId: com.android.settings
       text: "Google"
     direction: DOWN
 - tapOn: "Google"
-- assertVisible: "Services on this device"
+- assertVisible: "All services"
