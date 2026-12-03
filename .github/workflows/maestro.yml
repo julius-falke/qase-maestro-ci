@@ -27,7 +27,7 @@ jobs:
         id: run_tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 37
+          api-level: "37.0"
           target: google_apis
           arch: x86_64
           profile: pixel_7_pro
