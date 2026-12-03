@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Maestro / test output
+report*.xml
+*.mp4
+.maestro/tests/
+
+# Android builds (APK is built from the app repo, not committed)
+*.apk
+*.aab
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
