@@ -28,7 +28,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: "37.0"
-          target: google_apis
+          target: google_apis_playstore
           arch: x86_64
           profile: pixel_7_pro
           script: maestro test flows/ --format junit --output report.xml
