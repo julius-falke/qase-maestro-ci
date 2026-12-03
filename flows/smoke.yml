@@ -2,6 +2,9 @@ appId: com.android.settings
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Google"
+- scrollUntilVisible:
+    element:
+      text: "Google"
+    direction: DOWN
 - tapOn: "Google"
 - assertVisible: "Recommended"
