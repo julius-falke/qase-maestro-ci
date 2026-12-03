@@ -19,11 +19,12 @@ jobs:
       - name: install maestro
         run: curl -Ls "https://get.maestro.mobile.dev" | bash
       - name: setze maestro path
-        run: echo "$HOME/.maestro/bin" >> $GITHUB_PATH     
-      - name: zeige maestro version 
+        run: echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - name: zeige maestro version
         run: maestro --version
 
       - name: run tests
+        id: run_tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -31,3 +32,10 @@ jobs:
           arch: x86_64
           profile: pixel_7_pro
           script: maestro test flows/
+      
+      - name: Upload Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-debug
+          path: ~/.maestro/tests/
