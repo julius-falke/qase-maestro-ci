@@ -8,7 +8,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Set Python version
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      
+      - name: install requirements
+        run: pip install -r requirements.txt
 
       - name: Enable KVM group perms
         run: |
@@ -32,17 +42,23 @@ jobs:
           arch: x86_64
           profile: pixel_7_pro
           script: maestro test flows/ --format junit --output report.xml
-      
+
       - name: Upload Results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: maestro-debug
           path: ~/.maestro/tests/
-      
+
       - name: Save report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: report
           path: report.xml
+
+      - name: Send Report to Qase
+        if: always()
+        env: 
+          QASE_API_TOKEN: ${{secrets.QASE_API_TOKEN}}
+        run: python generator/report_to_qase.py report.xml
